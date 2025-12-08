@@ -1,24 +1,24 @@
 // Projenin ana dizininde /pages/_app.js veya App.js
 
 import { createConfig, http, WagmiProvider } from 'wagmi';
-import { bsc, bscTestnet } from 'wagmi/chains'; // Binance Smart Chain'i (BSC) kullanıyoruz
+import { bsc, bscTestnet } from 'wagmi/chains'; 
 import { metaMask, walletConnect, safe } from '@wagmi/connectors';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'; 
 
-// 🚨 KRİTİK NOT: WalletConnect Cloud'dan aldığın ID'yi buraya eklemelisin.
-// Bu ID, mobil cüzdanların (Phantom, Trust, vb.) QR kodla bağlanmasını sağlar.
-const WALLETCONNECT_PROJECT_ID = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || 'YOUR_WALLETCONNECT_PROJECT_ID_HERE'; 
+// 🚨 KRİTİK: Senin sağladığın Project ID'yi Ortam Değişkeninden okuyacak.
+// Bu değişken Vercel'e eklenmelidir.
+const WALLETCONNECT_PROJECT_ID = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID; 
 
-// TanStack Query Client (Wagmi'nin verileri önbelleğe alması için gerekli)
 const queryClient = new QueryClient();
 
 // Wagmi Konfigürasyonu: Cüzdanları ve Ağları Tanımlıyoruz
 const config = createConfig({
   chains: [bsc, bscTestnet], 
   connectors: [
-    metaMask(), // Metamask, Binance/Bitget (EIP-6963) gibi tarayıcı eklentileri
-    walletConnect({ projectId: WALLETCONNECT_PROJECT_ID, showQrModal: true }), // WalletConnect (Mobil ve Diğer)
-    safe(), // Gnosis Safe desteği (opsiyonel)
+    metaMask(), // Metamask, Binance/Bitget gibi tarayıcı eklentileri
+    // Senin ID'n entegre edildi: 0cd2bd20880f41500b4242d342e90d5f
+    walletConnect({ projectId: WALLETCONNECT_PROJECT_ID, showQrModal: true }), 
+    safe(),
   ],
   transports: {
     [bsc.id]: http(),
@@ -37,5 +37,5 @@ export default function MyApp({ Component, pageProps }) {
 }
 
 // 📌 Yapılacaklar: 
-// 1. Next.js kullanıyorsan bu kodu pages/_app.js içine koy.
-// 2. process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID'yi Vercel/ortam değişkenlerine ekle.
+// 1. Bu kodu pages/_app.js içine koy.
+// 2. Vercel'e NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID = 0cd2bd20880f41500b4242d342e90d5f olarak ekle.
