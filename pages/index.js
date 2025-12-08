@@ -3,7 +3,7 @@ import useWeb3, { fetchBnbPrice } from '../hooks/useWeb3';
 import { ethers } from 'ethers';
 import Link from 'next/link';
 
-const API_BASE_URL = 'http://localhost:3001';
+const API_BASE_URL = 'https://api.eqoschain.com'; // CRITICAL FIX: CANLI API ADRESİNE GÜNCELLENDİ
 const RECEIVER_WALLET = '0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B'; // TEST ALICI ADRESİ
 
 // --- Bağımsız Bileşenler ---
