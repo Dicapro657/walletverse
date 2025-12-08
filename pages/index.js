@@ -293,11 +293,46 @@ const Home = () => {
         return (
             <div className="container" style={{ textAlign: 'center' }}>
                 <Header />
-                <h2 style={{ marginTop: '50px' }}>Welcome to Walletverse</h2>
+                <h2 style={{ marginTop: '50px' }}>Welcome to EQOSChain</h2> {/* BAŞLIK DEĞİŞTİ */}
                 <p style={{ fontSize: '14px' }}>Please connect your wallet to access profiles, boosting, and presale features.</p>
                 <button onClick={() => connectWallet()} className="btn-primary" style={{ padding: '10px 20px', fontSize: '16px' }}>
                     Connect Wallet (BSC Network) 🔗
                 </button>
+                
+                {/* WHITE PAPER İÇERİĞİ BURAYA EKLENDİ */}
+                <div className="whitepaper-section mt-5" style={{ textAlign: 'left', margin: '40px auto', maxWidth: '800px' }}>
+                    <h2 className="text-3xl font-bold mb-4 text-center" style={{ marginTop: '40px' }}>
+                        EQOSChain Whitepaper Overview
+                    </h2>
+
+                    <p className="mb-4">
+                        Welcome to <strong>EQOSChain</strong>. The primary objective of this project is not merely to create another cryptocurrency, but to establish a <strong>value network between wallets</strong>.
+                    </p>
+
+                    <p className="mb-4">
+                        Through the <strong>Boost</strong> and <strong>Donate</strong> options, your wallet address will effectively become a new value network. Instead of focusing solely on cryptocurrencies, <strong>wallet addresses are prioritized</strong>. There's an opportunity to gain further attention by following other wallets, making your wallet address the <strong>skeleton of the project</strong>.
+                    </p>
+
+                    <p className="mb-4">
+                        Currently, the <strong>BSC network</strong> is the focus, but in the future, the <strong>EQOS Coin</strong> will serve as the site's native currency. I foresee growing our community further through a <strong>pre-sale system</strong> before the coin is listed. The supply of EQOS Coin will be integrated to align with a value of <strong>$1 USD</strong>. However, our priority is definitely not money, but <strong>money traffic</strong>, as we plan to build a long-term ecosystem.
+                    </p>
+
+                    <p className="mb-6 font-semibold text-lg">
+                        You can truly see how promising a new system and social value are in the crypto and blockchain universe.
+                        <br/>
+                        <strong>IT IS TIME FOR EQONOMY, NOT ECONOMY...</strong>
+                    </p>
+
+                    {/* ÖNEMLİ SİSTEM NOTU */}
+                    <div className="mt-8 p-4 border-l-4 border-red-500 bg-red-100 text-red-700">
+                        <strong className="block text-xl mb-2">CRITICAL SYSTEM NOTE</strong>
+                        <p>
+                            The essential systems for using this site are <strong>Metamask Wallet</strong> and the <strong>Binance Smart Chain (BSC)</strong> network. Both components must be installed and active to perform all transactions.
+                        </p>
+                    </div>
+
+                </div>
+
             </div>
         );
     }
