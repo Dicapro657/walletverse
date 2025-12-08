@@ -1,12 +1,12 @@
 import { useEffect, useCallback, useState } from 'react';
-import { useAccount, useConnect, useDisconnect, useReadContract, useWriteContract } from 'wagmi';
+import { useAccount, useConnect, useDisconnect, useWriteContract } from 'wagmi';
 import { ContractFunctionExecutionError, parseEther, isAddress } from 'viem';
-import { ConnectButton } from '@rainbow-me/rainbowkit'; // Örn: Bağlantı butonu için Rainbowkit'i de kurabilirsin
-// VEYA: import { useWeb3Modal } from '@web3modal/wagmi/react'; // Web3Modal da kullanabilirsin
 
 // --- AKILLI SÖZLEŞME BİLGİLERİ ---
 const API_BASE_URL = 'https://api.eqoschain.com';
-const CONTRACT_ADDRESS = "0x97772E3693BC67836Bc5B5A2cDb4234a1581B19D"; // Senin sözleşme adresin
+
+// 💥 Senin Kontrat Adresin Buraya Entegre Edildi 💥
+const CONTRACT_ADDRESS = "0x97772E3693BC67836Bc5B5A2cDb4234a1581B19D"; 
 const CONTRACT_ABI = [
     "function boostWallet() payable",
     "function donateWallet(address payable targetWallet) payable",
@@ -15,14 +15,13 @@ const CONTRACT_ABI = [
     "event DonationCompleted(address indexed donor, address indexed target, uint256 totalValue, uint256 netDonation, uint256 commission)"
 ];
 
-// BNB fiyatını Mock Data olarak tutuyoruz
 export const fetchBnbPrice = async () => 300; 
 // --- SON ---
 
 
 export const useWeb3 = () => {
-    // Wagmi Hook'ları
-    const { address, isConnected, connector } = useAccount(); 
+    // Wagmi Hook'ları (Tüm cüzdan durumunu yönetir)
+    const { address, isConnected } = useAccount(); 
     const { connect, connectors } = useConnect();
     const { disconnect } = useDisconnect();
     const { writeContractAsync } = useWriteContract();
@@ -32,22 +31,46 @@ export const useWeb3 = () => {
     const [proWallets, setProWallets] = useState([]);
     const [allProfiles, setAllProfiles] = useState([]); 
 
-    // API Verilerini Çekme Fonksiyonları (API_BASE_URL ile çalışmaya devam eder)
-    const fetchProfile = useCallback(async (walletAddress) => { /* ... (eski kodun içeriği) ... */ }, [API_BASE_URL]);
-    const fetchAllData = useCallback(async (currentAddress) => { /* ... (eski kodun içeriği) ... */ }, [API_BASE_URL]);
+    // API Verilerini Çekme Fonksiyonları (Eski kodundan korunmuştur)
+    const fetchProfile = useCallback(async (walletAddress) => { 
+        if (!walletAddress) return;
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/profile/${walletAddress}`);
+            if (response.ok) {
+                const data = await response.json();
+                setProfile(data.wallet);
+            }
+        } catch (error) {
+            console.error("Profile fetch error:", error);
+        }
+    }, []);
+    
+    const fetchAllData = useCallback(async (currentAddress) => { 
+        try {
+            const proResponse = await fetch(`${API_BASE_URL}/api/prowallet`);
+            if (proResponse.ok) {
+                const data = await proResponse.json();
+                setProWallets(data.proWallets);
+            }
+            
+            const profilesResponse = await fetch(`${API_BASE_URL}/api/profiles`);
+            if (profilesResponse.ok) {
+                const data = await profilesResponse.json();
+                setAllProfiles(data.profiles.filter(p => p._id !== currentAddress)); 
+            }
 
-    // 1. Cüzdan Bağlantısı (Artık tek tek cüzdan çağırmıyoruz, Wagmi hallediyor)
+        } catch (error) {
+            console.error("Data fetching error:", error);
+        }
+    }, []);
+
+    // 1. Cüzdan Bağlantısı (Wagmi ile tüm cüzdanları destekler)
     const handleConnectWallet = useCallback(async (referrerCode = null) => {
         if (isConnected) return;
         
-        // Bu noktada genellikle Web3Modal açılır.
-        // Eğer modal kullanmıyorsan, doğrudan connect çağrısı ilk connector'ü dener.
-        // Genelde en iyi uygulama, harici bir Web3Modal UI kütüphanesi kullanmaktır.
+        // Bu noktada genellikle Web3Modal UI'ı açılır (WagmiProvider'da ayarladık)
         
-        // Şimdilik, sadece bağlantı durumunu kontrol ediyoruz
-        // (Gerçek bağlantı, React/Next.js uygulamasının UI'ında bir <ConnectButton /> ile sağlanır)
-        
-        // Başarılı bir bağlantıdan sonra, Backend Login işlemi
+        // Eğer zaten bağlıysa, Backend login'i tamamla
         if (address) {
             try {
                 const authResponse = await fetch(`${API_BASE_URL}/api/auth/login`, {
@@ -62,7 +85,7 @@ export const useWeb3 = () => {
                 }
 
             } catch (error) {
-                console.error("Wallet connection failed:", error);
+                console.error("Wallet connection failed during login:", error);
             }
         }
     }, [isConnected, address, fetchProfile, fetchAllData]);
@@ -94,6 +117,7 @@ export const useWeb3 = () => {
                 throw new Error("Geçersiz ödeme türü.");
             }
 
+            // Sözleşmeye yazma işlemini başlat
             const hash = await writeContractAsync({
                 address: CONTRACT_ADDRESS,
                 abi: CONTRACT_ABI,
@@ -103,7 +127,7 @@ export const useWeb3 = () => {
             });
 
             alert(`İşlem gönderildi! Hash: ${hash}. Onay bekleniyor...`);
-            await new Promise(resolve => setTimeout(resolve, 5000)); // 5 sn bekleme
+            await new Promise(resolve => setTimeout(resolve, 5000)); 
 
             return true;
 
@@ -119,7 +143,7 @@ export const useWeb3 = () => {
     }, [address, isConnected, writeContractAsync]);
 
     useEffect(() => {
-        // Wagmi durumu değiştiğinde Backend'e login ve data fetch işlemini yap
+        // Cüzdan bağlandığında verileri çek
         if (isConnected && address) {
             handleConnectWallet();
             fetchProfile(address);
@@ -135,25 +159,9 @@ export const useWeb3 = () => {
         proWallets,
         allProfiles,
         handleContractCall, // Efsane, tüm cüzdanlarda çalışan ödeme fonksiyonu
-        disconnect, // Cüzdan bağlantısını kesmek için
-        connectors // Cüzdan listesini UI'da göstermek için (Web3Modal entegrasyonu için gerekli)
+        disconnect,
+        connectors // Cüzdan listesini UI'da göstermek için
     };
 };
 
-// Bu hook'un UI'da nasıl kullanılacağına dair bir örnek:
-/*
-import { useWeb3 } from './hooks/useWeb3';
-
-function ConnectWalletComponent() {
-    const { isConnected, handleConnectWallet, disconnect } = useWeb3();
-
-    if (isConnected) {
-        return <button onClick={disconnect}>Cüzdan Bağlantısını Kes</button>;
-    }
-
-    return (
-        // Kullanıcıya cüzdan seçeneğini sunan UI (Web3Modal veya benzeri bir kütüphane kullanılması önerilir)
-        <button onClick={handleConnectWallet}>Tüm Cüzdanları Bağla</button>
-    );
-}
-*/
+export default useWeb3;
