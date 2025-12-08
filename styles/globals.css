@@ -1,147 +1,118 @@
-/* Genel Stil Resetleme */
+/* Genel Stil Resetleme (Binance Dark Mode) */
 body {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #333;
+    font-family: 'Inter', sans-serif; /* Daha modern bir font varsayımı */
+    color: #f0f0f0; /* Açık Gri Yazı */
     transition: background-color 0.5s;
     
     /* 💥 ANA SİTE ARKA PLAN GÖRSELİ EKLENDİ 💥 */
-    background-image: url('/main_background.jpg'); /* Public klasörüne koyacağın dosya */
+    /* Resim yoksa koyu tema için #121212 kullanılır */
+    background-image: url('/main_background.jpg'); 
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed; 
-    background-color: #0d1117; /* Yedek koyu renk */
-    color: #f4f7fa; /* Yazı rengi koyu arka plana uyumlu hale getirildi */
+    background-color: #1a1a1a; 
 }
 
-/* Ana Konteyner */
+/* Ana Konteyner (Merkez Alanı) */
 .container {
-    max-width: 1000px;
+    max-width: 1200px; /* Daha geniş alan */
     margin: 0 auto;
     padding: 20px;
-    background-color: rgba(255, 255, 255, 0.9); /* Ana içeriği öne çıkarmak için hafif saydam beyaz */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background-color: transparent; /* Arka plan resmi olduğu için şeffaf */
     min-height: 100vh;
-    border-radius: 10px;
 }
 
-/* Başlık ve Markalama */
-.header-title { /* Artık kullanılmıyor, yerine logo var */
-    color: #3f51b5; 
-    font-weight: 700;
-    letter-spacing: 0.5px;
-}
-
-/* --- YENİ HEADER VE LOGO STİLLERİ --- */
+/* --- HEADER VE LOGO STİLLERİ --- */
 .header-container {
-    padding: 15px 0;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 20px;
+    background-color: #1f1f1f; /* Koyu header */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
 }
 .header-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 20px;
 }
 .site-logo {
-    height: 45px; /* LOGO BOYUTU */
+    height: 35px; /* LOGO BOYUTU */
     width: auto;
     cursor: pointer; 
 }
 .navbar-tabs {
     display: flex;
-    margin-top: 15px;
-    padding: 0 20px;
+    padding: 10px 0;
 }
-/* --- --- */
-
+.tab-button {
+    padding: 10px 18px !important;
+    border-radius: 4px;
+    border: none;
+    background-color: transparent;
+    color: #999;
+    font-size: 14px;
+    margin-right: 10px;
+}
+.tab-button.active {
+    background-color: #333;
+    color: #f0b90b; /* Binance Altın Sarısı Vurgu */
+    font-weight: 700;
+}
 
 /* Buton Temel Stili */
 button {
     cursor: pointer;
-    border-radius: 6px;
+    border-radius: 4px;
     font-weight: 600;
     transition: background-color 0.2s, transform 0.1s;
     border: none;
-    padding: 8px 15px;
+    padding: 10px 20px;
     font-size: 14px;
 }
 button:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 /* Ana Buton (Connect Wallet) */
 .btn-primary {
-    background-color: #4caf50; /* Yeşil */
-    color: white;
+    background-color: #f0b90b; /* Binance Altın Sarısı */
+    color: #1a1a1a;
 }
 .btn-primary:hover {
-    background-color: #388e3c;
+    background-color: #e0ac0a;
 }
 
-/* Sekme Butonları */
-.tab-button {
-    padding: 12px 25px !important;
-    border-radius: 6px 6px 0 0; /* Üst köşeleri yuvarlak yap */
-    border-bottom: 3px solid transparent;
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #f4f7fa;
-    font-size: 14px;
-    margin-right: 5px;
-}
-.tab-button.active {
-    background-color: rgba(255, 255, 255, 0.9);
-    color: #3f51b5;
-    border-bottom: 3px solid #3f51b5;
-    font-weight: 700;
-}
 
-/* Input Alanları */
-input[type="text"], input[type="number"] {
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 10px;
-    transition: border-color 0.2s;
-    background-color: #ffffff; /* Beyaz input */
-    color: #333;
-}
-input[type="text"]:focus, input[type="number"]:focus {
-    border-color: #3f51b5;
-    outline: none;
-}
-
-/* --- YENİ STAT KARTLARI STİLLERİ (Havalı Görünüm) --- */
+/* --- HAVALI STAT KARTLARI STİLLERİ --- */
 .profile-stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 15px;
     margin-top: 30px;
 }
 
 .stat-card {
-    background: rgba(45, 45, 45, 0.8); /* Yarı saydam koyu kart */
+    background: #2a2a2a; /* Card Arka Planı */
     padding: 20px;
-    border-radius: 12px;
-    border-left: 5px solid #00bcd4; /* Turkuaz vurgu */
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    border-left: 3px solid #00bcd4; /* Hafif bir vurgu */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .stat-title {
-    font-size: 14px;
-    color: #a0aec0;
-    margin-bottom: 8px;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 5px;
     text-transform: uppercase;
-    font-weight: 600;
 }
 
 .stat-value {
-    font-size: 32px;
+    font-size: 28px;
     font-weight: bold;
-    color: #4caf50; /* Yeşil vurgu */
+    color: #f0f0f0; 
 }
 /* --- --- */
 
@@ -158,51 +129,50 @@ input[type="text"]:focus, input[type="number"]:focus {
     padding: 12px 25px;
     font-size: 16px;
     font-weight: bold;
+    border-radius: 25px; /* Daha yuvarlak butonlar */
 }
 .button-icon {
-    width: 24px; 
-    height: 24px;
+    filter: invert(1); /* Koyu temada beyaz ikonlar için */
+    width: 20px; 
+    height: 20px;
 }
 
 .btn-boost {
-    background-color: #ff9800; /* Amber */
+    background-color: #ff9800; /* Turuncu */
     color: white;
 }
 .btn-donate {
     background-color: #00bcd4; /* Turkuaz */
     color: white;
 }
-.btn-follow {
-    background-color: #e0e0e0;
-    color: #333;
-    border: 1px solid #ccc;
-}
+/* ... diğer stil sınıfları ... */
+
 
 /* --- SOSYAL MEDYA FOOTER STİLLERİ --- */
 .social-footer-container {
-    margin-top: 50px;
+    margin-top: 60px;
     padding: 20px 0;
     text-align: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid #333;
 }
 .social-links a {
-    color: #3f51b5;
+    color: #f0b90b; /* Altın sarısı sosyal medya ikonları */
     text-decoration: none;
     margin: 0 15px;
     font-weight: 600;
+    font-size: 18px;
     transition: color 0.2s;
 }
 .social-links a:hover {
-    color: #4caf50;
+    color: #fff;
 }
-
 /* Presale Bölümü Arka Planı */
-/* Presale içeriğini kapsayan ana div'in class'ı "presale-section" ise: */
 .presale-section {
     background-image: url('/presale_banner.jpg');
     background-size: cover;
     background-position: center;
-    padding: 50px;
+    background-color: #2a2a2a;
+    padding: 40px;
     border-radius: 12px;
     margin-top: 30px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
