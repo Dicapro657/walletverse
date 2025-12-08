@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { ethers } from 'ethers'; 
 
-const API_BASE_URL = 'http://localhost:3001';
+// HATA KESİNLİKLE DÜZELTİLDİ: CANLI API ADRESİ TANIMLANDI
+const API_BASE_URL = 'https://api.eqoschain.com';
 
 // BNB fiyatını Hook'tan bağımsız olarak dışa aktarıyoruz (Hook kuralı ihlali olmaması için)
 export const fetchBnbPrice = async () => 300; // $300 USD = 1 BNB (Mock Data)
