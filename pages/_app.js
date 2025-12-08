@@ -5,9 +5,8 @@ import { bsc, bscTestnet } from 'wagmi/chains';
 import { metaMask, walletConnect, safe } from '@wagmi/connectors';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'; 
 
-// 🚨 KRİTİK: Senin sağladığın Project ID'yi Ortam Değişkeninden okuyacak.
-// Bu değişken Vercel'e eklenmelidir.
-const WALLETCONNECT_PROJECT_ID = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID; 
+// 🚨 KRİTİK: SENİN SAĞLADIĞIN WALLETCONNECT PROJECT ID BURAYA EKLENMİŞTİR!
+const WALLETCONNECT_PROJECT_ID = '0cd2bd20880f41500b4242d342e90d5f'; 
 
 const queryClient = new QueryClient();
 
@@ -15,8 +14,8 @@ const queryClient = new QueryClient();
 const config = createConfig({
   chains: [bsc, bscTestnet], 
   connectors: [
-    metaMask(), // Metamask, Binance/Bitget gibi tarayıcı eklentileri
-    // Senin ID'n entegre edildi: 0cd2bd20880f41500b4242d342e90d5f
+    metaMask(),
+    // ID artık doğrudan kullanılıyor:
     walletConnect({ projectId: WALLETCONNECT_PROJECT_ID, showQrModal: true }), 
     safe(),
   ],
@@ -26,7 +25,7 @@ const config = createConfig({
   },
 });
 
-export default function MyApp({ Component, pageProps }) {
+export default function MyApp({ Component, pageProps } = {}) {
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
@@ -38,4 +37,4 @@ export default function MyApp({ Component, pageProps }) {
 
 // 📌 Yapılacaklar: 
 // 1. Bu kodu pages/_app.js içine koy.
-// 2. Vercel'e NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID = 0cd2bd20880f41500b4242d342e90d5f olarak ekle.
+// 2. Artık Vercel Ortam Değişkenine (NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID) ihtiyacın YOKTUR.
